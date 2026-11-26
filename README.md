@@ -19,6 +19,7 @@ Neon Player allows you to extend its functionality through Python plugins. This 
   - [external_camera.py](#external_camerapy)
   - [external_camera_manual_sync.py](#external_camera_manual_syncpy)
   - [depth_estimation.py](#depth_estimationpy)
+  - [visual_context.py](#visual_contextpy)
 - [Audio Processing](#audio-processing)
   - [transcribe.py](#transcribepy)
 - [Data Integrations & Biometrics](#data-integrations--biometrics)
@@ -65,6 +66,16 @@ Designed for external cameras like GoPros that have been recorded with out synci
 **Detailed Description:**
 
 Simply load a Neon recording, enable the plugin and select the model of your choice. The plugin will generate a depth map for each scene video frame and will read the depth value at the exact X, Y coordinates of the wearer's gaze. With different model sizes available, you can easily prioritize either faster processing times or metric depth output depending on your project needs.
+
+### [visual_context.py](https://github.com/pupil-labs/npp-visual-context)
+
+| Screenshot | Brief description / Comments | Author | Date/Version last tested | Link (if external) | License |
+|--- |-------:	|--------------------------------------: |--------:	|--------------------:    |--- |
+| ![visual context plugin screenshot](./assets/visual_context.webp) | Visual Context plugin. Generates local, timestamped scene-video captions using vision-language models (Liquid AI LFM3-VL / Qwen3-VL) with gaze projection, keyword-to-event creation, and an embedded MCP server. | [@pupil-labs](https://github.com/pupil-labs) | 6.1.1 (25/11/26) | - | MIT |
+
+**Detailed Description:**
+
+Runs a local vision-language model (via MLX on Apple Silicon or HuggingFace `transformers` on CUDA GPUs) directly on Neon scene video—no cloud, API key, or upload required. Captions are overlaid during playback, searchable, exportable as CSV, convertible into Neon Player events from keywords, and queryable via an embedded MCP server. See the [Scene Captioning Alpha Lab guide](https://docs.pupil-labs.com/alpha-lab/scene-captioning/) for details.
 
 ## Audio Processing
 
