@@ -26,6 +26,8 @@ Neon Player allows you to extend its functionality through Python plugins. This 
   - [gps.py](#gpspy)
 - [Cloud & Synchronization](#cloud--synchronization)
   - [cloud_events.py](#cloud_eventspy)
+- [Gaze Mapping & AOIs](#gaze-mapping--aois)
+  - [Reference Image Mapper 2D (neon-rim)](#reference-image-mapper-2d-neon-rim)
 
 ---
 - [Contributing](#contributing)
@@ -110,6 +112,24 @@ Drop the file into your recording folder. If you used our [gps-alpha-lab tool](h
 **Detailed Description:**
 
 Synchronize and manage events between Neon Player and Pupil Cloud. This plugin allows you to push, pull, and compare event data directly within Neon Player to keep your recordings aligned across both platforms.
+
+## Gaze Mapping & AOIs
+
+### [Reference Image Mapper 2D (neon-rim)](https://github.com/a-solonskyi/neon-rim)
+
+| Screenshot | Brief description / Comments | Author | Date/Version last tested | Link (if external) | License |
+|--- |--- |--- |--- |--- |--- |
+| ![reference image mapper 2D plugin screenshot](./assets/neon_rim.webp) | Offline reference image mapper. Maps gaze and fixations from the scene video onto a reference image (poster, package, ad, screen), with AOIs, heatmaps, scanpaths and fixation review. Works best with flat-like stimuli. | [@a-solonskyi](https://github.com/a-solonskyi) | 6.1.1 (29/11/26) | [Repo Link](https://github.com/a-solonskyi/neon-rim) | MIT |
+
+**Detailed Description:**
+
+Finds the reference image in every scene frame (SIFT features + homography on lens-undistorted coordinates) and maps gaze and fixations onto it, entirely locally with no cloud upload. Frames that fail a quality check are rejected rather than guessed, and every gaze sample gets an explicit status. Inside Neon Player you can pick the analysis window (whole recording or between two events), draw AOIs (rectangles/polygons), review doubtful fixations and correct them by hand (logged and reversible), and export R-ready CSVs, AOI metrics, heatmaps, scanpath plots and an interactive offline `report.html`. A command-line tool (`neon-rim batch`) processes whole studies.
+
+Each frame is matched to the reference as one surface, so it works best with flat-like stimuli (posters, packages, displays, shallow objects). Deep 3D scenes such as shelves or whole rooms work poorly. It is not a replacement for Pupil Cloud's 3D Reference Image Mapper.
+
+**Installation:** download `reference_image_mapper_plugin.zip` from the [latest release](https://github.com/a-solonskyi/neon-rim/releases) and unpack it into your Neon Player `plugins` folder (e.g. `~/Pupil Labs/Neon Player/plugins/`), then restart Neon Player. No extra dependencies: it uses the numpy, pandas and OpenCV that ship with Neon Player.
+
+**Notes:** Pilot release (v0.9.0). Tested on macOS with Neon Player 6.1.1, using native recordings and Pupil Cloud downloads. Windows is untested so far.
 
 ## Contributing
 
